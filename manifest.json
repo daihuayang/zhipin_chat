@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "BOSS直聘沟通助手",
+  "version": "2.0.0",
+  "description": "智能生成求职沟通话术，监测HR拒绝信号",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs",
+    "scripting",
+    "clipboardWrite",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "https://www.zhipin.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "BOSS直聘沟通助手"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+      "https://www.zhipin.com/web/geek/chat*",
+      "https://www.zhipin.com/web/geek/jobs*",
+      "https://www.zhipin.com/job_detail/*"
+    ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

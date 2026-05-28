@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>沟通助手设置</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <div class="popup-header">
+      <div>
+        <div class="popup-title">BOSS直聘沟通助手</div>
+        <div class="popup-subtitle">大模型配置</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="baseUrl">API Base URL</label>
+      <input
+        type="text"
+        id="baseUrl"
+        class="form-input"
+        placeholder="https://api.openai.com/v1"
+      />
+      <div class="form-hint">
+        支持 OpenAI、DeepSeek、Qwen、Kimi 等兼容 OpenAI 格式的模型
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="apiKey">API Key</label>
+      <input
+        type="password"
+        id="apiKey"
+        class="form-input"
+        placeholder="sk-..."
+      />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="model">模型名称</label>
+      <input
+        type="text"
+        id="model"
+        class="form-input"
+        placeholder="gpt-4o"
+      />
+      <div class="form-hint">
+        常见模型：gpt-4o / gpt-4o-mini / deepseek-chat / qwen-max / moonshot-v1-8k
+      </div>
+    </div>
+
+    <div class="preset-section">
+      <div class="preset-label">快速预设：</div>
+      <div class="preset-buttons">
+        <button class="preset-btn" data-url="https://api.openai.com/v1" data-model="gpt-4o">OpenAI</button>
+        <button class="preset-btn" data-url="https://api.deepseek.com/v1" data-model="deepseek-chat">DeepSeek</button>
+        <button class="preset-btn" data-url="https://dashscope.aliyuncs.com/compatible-mode/v1" data-model="qwen-max">通义千问</button>
+        <button class="preset-btn" data-url="https://api.moonshot.cn/v1" data-model="moonshot-v1-8k">Kimi</button>
+        <button class="preset-btn" data-url="https://api.lingyiwanwu.com/v1" data-model="yi-large">零一万物</button>
+        <button class="preset-btn" data-url="https://api.zhizengzeng.com/v1" data-model="glm-4">智谱 GLM</button>
+      </div>
+    </div>
+
+    <button class="save-btn" id="saveBtn">保存配置</button>
+
+    <div class="save-tip" id="saveTip">✅ 配置已保存！</div>
+
+    <div class="info-section">
+      <div class="info-title">📖 使用说明</div>
+      <ul class="info-list">
+        <li>在 BOSS直聘职位或聊天页面打开插件侧边栏</li>
+        <li>职位页会自动读取当前职位描述</li>
+        <li>点击"生成沟通话术"，将根据职位信息自动生成话术</li>
+        <li>话术支持在文本框中二次编辑</li>
+        <li>点击"复制话术"即可复制到剪贴板</li>
+        <li>若 HR 发送拒绝信息，按钮将自动置灰提醒</li>
+      </ul>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

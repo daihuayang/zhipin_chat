@@ -1,0 +1,185 @@
+/* ============================================================
+   BOSS直聘沟通助手 - Popup 设置页样式
+   ============================================================ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 380px;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 13px;
+  color: #333;
+  background: #f5f5f5;
+}
+
+.popup-container {
+  padding: 0 0 16px;
+}
+
+.popup-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #00BEBD, #00A6A5);
+  color: #fff;
+  margin-bottom: 16px;
+}
+
+.popup-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.popup-subtitle {
+  font-size: 12px;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+.form-group {
+  padding: 0 16px;
+  margin-bottom: 14px;
+}
+
+.form-label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 5px;
+  color: #555;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #333;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.2s;
+  font-family: inherit;
+}
+
+.form-input:focus {
+  border-color: #00BEBD;
+  box-shadow: 0 0 0 2px rgba(0, 190, 189, 0.1);
+}
+
+.form-hint {
+  font-size: 11px;
+  color: #999;
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+/* 预设区域 */
+.preset-section {
+  padding: 0 16px;
+  margin-bottom: 14px;
+}
+
+.preset-label {
+  font-size: 12px;
+  color: #555;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.preset-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.preset-btn {
+  padding: 5px 12px;
+  border: 1px solid #d9d9d9;
+  border-radius: 14px;
+  background: #fff;
+  color: #555;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.preset-btn:hover {
+  border-color: #00BEBD;
+  color: #00BEBD;
+}
+
+.preset-btn.active {
+  background: #00BEBD;
+  border-color: #00BEBD;
+  color: #fff;
+}
+
+/* 保存按钮 */
+.save-btn {
+  display: block;
+  width: calc(100% - 32px);
+  margin: 0 16px;
+  padding: 10px 0;
+  background: linear-gradient(135deg, #00BEBD, #00A6A5);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+  letter-spacing: 0.5px;
+}
+
+.save-btn:hover {
+  background: linear-gradient(135deg, #13D8D7, #00A6A5);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(0, 190, 189, 0.3);
+}
+
+.save-tip {
+  display: none;
+  text-align: center;
+  color: #389e0d;
+  font-size: 12px;
+  margin: 8px 16px 0;
+  padding: 6px;
+  background: #f6ffed;
+  border-radius: 6px;
+  border: 1px solid #b7eb8f;
+}
+
+/* 使用说明 */
+.info-section {
+  margin: 14px 16px 0;
+  padding: 12px;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid #e8e8e8;
+}
+
+.info-title {
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #444;
+}
+
+.info-list {
+  padding-left: 16px;
+  color: #666;
+  line-height: 1.8;
+}
+
+.info-list li {
+  font-size: 12px;
+}

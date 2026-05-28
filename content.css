@@ -1,0 +1,208 @@
+/* ============================================================
+   BOSS直聘沟通助手 - 面板样式
+   ============================================================ */
+
+#boss-ai-helper-panel {
+  position: fixed;
+  right: 20px;
+  bottom: 100px;
+  width: 320px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15), 0 1px 6px rgba(0, 0, 0, 0.08);
+  z-index: 99999;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 13px;
+  color: #333;
+  border: 1px solid #e8e8e8;
+  transition: all 0.2s ease;
+}
+
+/* 拖拽支持（标题栏） */
+.bah-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: linear-gradient(135deg, #00BEBD, #00A6A5);
+  border-radius: 12px 12px 0 0;
+  cursor: move;
+  user-select: none;
+}
+
+.bah-title {
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+}
+
+.bah-minimize {
+  background: none;
+  border: 1px solid rgba(255,255,255,0.5);
+  color: #fff;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.bah-minimize:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+.bah-body {
+  padding: 12px 14px 14px;
+}
+
+/* 状态提示 */
+.bah-status {
+  padding: 8px 10px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  display: none;
+}
+
+.bah-status-rejected {
+  background: #fff2f0;
+  border: 1px solid #ffccc7;
+  color: #cf1322;
+}
+
+.bah-status-success {
+  background: #f6ffed;
+  border: 1px solid #b7eb8f;
+  color: #389e0d;
+}
+
+.bah-status-error {
+  background: #fff2f0;
+  border: 1px solid #ffccc7;
+  color: #cf1322;
+}
+
+/* 生成按钮 */
+.bah-btn-generate {
+  width: 100%;
+  padding: 10px 0;
+  background: linear-gradient(135deg, #00BEBD, #00A6A5);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.5px;
+}
+
+.bah-btn-generate:hover:not(:disabled) {
+  background: linear-gradient(135deg, #13D8D7, #00A6A5);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(0, 190, 189, 0.3);
+}
+
+.bah-btn-generate:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.bah-btn-generate.bah-btn-disabled,
+.bah-btn-generate:disabled {
+  background: #d9d9d9 !important;
+  color: #999 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* 话术区域 */
+.bah-script-wrap {
+  margin-top: 12px;
+}
+
+.bah-script-label {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 6px;
+}
+
+.bah-script-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #333;
+  resize: vertical;
+  font-family: inherit;
+  transition: border-color 0.2s;
+  outline: none;
+  background: #fafafa;
+}
+
+.bah-script-textarea:focus {
+  border-color: #00BEBD;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(0, 190, 189, 0.1);
+}
+
+/* 操作按钮行 */
+.bah-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.bah-btn-copy,
+.bah-btn-regen {
+  flex: 1;
+  padding: 7px 0;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.bah-btn-copy {
+  background: #00BEBD;
+  color: #fff;
+  border: none;
+}
+
+.bah-btn-copy:hover {
+  background: #13D8D7;
+}
+
+.bah-btn-regen {
+  background: #fff;
+  color: #555;
+  border: 1px solid #d9d9d9;
+}
+
+.bah-btn-regen:hover {
+  border-color: #00BEBD;
+  color: #00BEBD;
+}
+
+/* 复制成功提示 */
+.bah-copy-tip {
+  display: none;
+  text-align: center;
+  color: #389e0d;
+  font-size: 12px;
+  margin-top: 6px;
+  padding: 4px;
+  background: #f6ffed;
+  border-radius: 4px;
+}

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>沟通助手</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+
+  <!-- ══════════ 主视图 ══════════ -->
+  <div id="view-main" class="view active">
+    <div class="sp-header">
+      <span class="sp-model-name" id="header-model-name">gpt-4o</span>
+      <div class="sp-header-actions">
+        <button class="btn-hdr" id="btn-library" title="话术库">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+        </button>
+        <button class="btn-hdr" id="btn-config" title="LLM 配置">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="sp-content">
+      <!-- 非支持页提示 -->
+      <div class="page-guard" id="page-guard" style="display:none">
+        <div class="page-guard-text">请打开 BOSS直聘 职位或聊天页面<br>再使用本插件</div>
+        <a class="page-guard-link" href="https://www.zhipin.com/" target="_blank">前往BOSS直聘</a>
+      </div>
+
+      <div id="main-panel">
+        <div class="status-bar" id="status-bar"></div>
+
+        <button class="btn-secondary" id="btn-fetch-jd" style="display:none">刷新职位描述</button>
+
+        <!-- 职位信息卡片 -->
+        <div class="jd-card" id="jd-card" style="display:none">
+          <div class="jd-card-header" id="jd-toggle">
+            <span class="jd-card-title">职位信息</span>
+            <span class="jd-toggle-arrow" id="jd-arrow">▲</span>
+          </div>
+          <div id="jd-body">
+            <div class="jd-job-title" id="jd-job-title"></div>
+            <div class="jd-badges" id="jd-badges"></div>
+            <!-- 位置、经验、学历 -->
+            <div class="jd-tags" id="jd-tags"></div>
+            <div class="jd-text-wrap">
+              <div class="jd-text" id="jd-text"></div>
+            </div>
+            <!-- 聊天页「查看职位」入口（needsJobDetail 时显示） -->
+            <div class="jd-view-job-wrap" id="jd-view-job-wrap" style="display:none">
+              <button class="btn-view-job" id="btn-open-job-detail">查看职位</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 话术区域 -->
+        <div class="script-section" id="script-section" style="display:none">
+          <div class="divider"></div>
+          <div class="script-label-row">
+            <span class="script-label">话术内容（可编辑）</span>
+          </div>
+          <textarea class="script-textarea" id="script-textarea" rows="6" placeholder="生成的话术将显示在这里..."></textarea>
+          <div class="script-actions">
+            <button class="btn-copy" id="btn-copy">复制话术</button>
+            <button class="btn-regen" id="btn-regen">重新生成</button>
+          </div>
+          <button class="btn-save-lib-text" id="btn-save-script">保存至话术库</button>
+          <button class="btn-contact" id="btn-contact" style="display:none">立即沟通</button>
+          <div class="copy-tip" id="copy-tip">✅ 已复制！</div>
+          <div class="save-lib-tip" id="save-lib-tip" style="display:none">✅ 已保存到话术库！</div>
+        </div>
+
+        <!-- 对话记录（仅 chat 页显示） -->
+        <div class="chat-history-section" id="chat-history-section" style="display:none">
+          <div class="divider"></div>
+          <div class="ch-header">
+            <span class="ch-title">对话记录</span>
+          </div>
+          <div class="ch-list" id="ch-list">
+            <div class="ch-empty">暂无消息</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 固定底部操作栏 -->
+    <div class="bottom-bar">
+      <button class="btn-primary" id="btn-generate">✨ 生成沟通话术</button>
+    </div>
+  </div>
+
+  <!-- ══════════ 话术库视图 ══════════ -->
+  <div id="view-library" class="view">
+    <div class="sp-header sp-header-colored">
+      <button class="btn-hdr-light" id="btn-lib-back">←</button>
+      <span class="sp-title-light">话术库</span>
+      <button class="btn-hdr-light btn-clear-library" id="btn-clear-library" title="清空话术库">×</button>
+    </div>
+    <div class="sp-content">
+      <div class="lib-empty" id="lib-empty">
+        <div class="lib-empty-text">话术库为空<br>生成话术后点击右上角 <strong>保存</strong> 图标即可添加</div>
+      </div>
+      <div id="lib-list"></div>
+    </div>
+  </div>
+
+  <!-- ══════════ 配置入口 ══════════ -->
+  <div id="view-config" class="view">
+    <div class="sp-header sp-header-colored">
+      <button class="btn-hdr-light" id="btn-back">←</button>
+      <span class="sp-title-light">配置</span>
+    </div>
+    <div class="sp-content">
+      <div class="cfg-menu">
+        <button class="cfg-menu-item" id="btn-cfg-llm">
+          <div class="cfg-menu-info">
+            <div class="cfg-menu-title">大模型配置</div>
+            <div class="cfg-menu-desc">API Key · Base URL · 模型名称</div>
+          </div>
+          <span class="cfg-menu-arrow">›</span>
+        </button>
+        <button class="cfg-menu-item" id="btn-cfg-personal">
+          <div class="cfg-menu-info">
+            <div class="cfg-menu-title">个性化配置</div>
+            <div class="cfg-menu-desc">姓名 · 工作经验 · 话术提示词</div>
+          </div>
+          <span class="cfg-menu-arrow">›</span>
+        </button>
+      </div>
+      <button class="btn-clear-cache" id="btn-clear-cache">清除职位缓存</button>
+      <div class="form-hint" style="margin-top: 8px; color: #999;">清空本地保存的职位描述缓存和待发送话术</div>
+    </div>
+  </div>
+
+  <!-- ══════════ 大模型配置 ══════════ -->
+  <div id="view-config-llm" class="view">
+    <div class="sp-header sp-header-colored">
+      <button class="btn-hdr-light" id="btn-back-llm">←</button>
+      <span class="sp-title-light">大模型配置</span>
+    </div>
+    <div class="sp-content">
+      <div class="form-group">
+        <label class="form-label">API Base URL</label>
+        <input type="text" id="cfg-baseUrl" class="form-input" placeholder="https://api.openai.com/v1"/>
+        <div class="form-hint">支持 OpenAI / DeepSeek / Qwen / Kimi 等 OpenAI 兼容接口</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">API Key</label>
+        <input type="password" id="cfg-apiKey" class="form-input" placeholder="sk-..."/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">模型名称</label>
+        <input type="text" id="cfg-model" class="form-input" placeholder="gpt-4o"/>
+        <div class="form-hint">gpt-4o · deepseek-chat · qwen-max · moonshot-v1-8k</div>
+      </div>
+      <div class="preset-section">
+        <div class="preset-label">快速预设</div>
+        <div class="preset-grid">
+          <button class="preset-chip" data-url="https://api.openai.com/v1" data-model="gpt-4o">OpenAI</button>
+          <button class="preset-chip" data-url="https://api.deepseek.com/v1" data-model="deepseek-chat">DeepSeek</button>
+          <button class="preset-chip" data-url="https://dashscope.aliyuncs.com/compatible-mode/v1" data-model="qwen-max">通义千问</button>
+          <button class="preset-chip" data-url="https://api.moonshot.cn/v1" data-model="moonshot-v1-8k">Kimi</button>
+          <button class="preset-chip" data-url="https://api.lingyiwanwu.com/v1" data-model="yi-large">零一万物</button>
+          <button class="preset-chip" data-url="https://open.bigmodel.cn/api/paas/v4" data-model="glm-4">智谱 GLM</button>
+        </div>
+      </div>
+      <button class="save-btn" id="cfg-save-llm">保存配置</button>
+      <button class="config-back-btn" id="cfg-return-llm">返回</button>
+      <div class="save-tip" id="cfg-save-tip-llm">✅ 配置已保存！</div>
+    </div>
+  </div>
+
+  <!-- ══════════ 个性化配置 ══════════ -->
+  <div id="view-config-personal" class="view">
+    <div class="sp-header sp-header-colored">
+      <button class="btn-hdr-light" id="btn-back-personal">←</button>
+      <span class="sp-title-light">个性化配置</span>
+    </div>
+    <div class="sp-content">
+      <div class="form-group">
+        <label class="form-label">姓名</label>
+        <input type="text" id="cfg-name" class="form-input" placeholder="你的姓名（自动读取直聘账号名）"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">工作经验</label>
+        <input type="text" id="cfg-experience" class="form-input" placeholder="3年经验"/>
+        <div class="form-hint">将替换提示词中的 ${experience}</div>
+      </div>
+      <div class="form-section-divider"></div>
+      <div class="form-group">
+        <label class="form-label">角色提示词模板</label>
+        <div class="form-hint" style="margin-bottom:6px">可用变量：${jobTitle} ${salary} ${city} ${company} ${description} ${name} ${experience}</div>
+        <textarea id="cfg-prompt" class="form-textarea" rows="12" spellcheck="false"></textarea>
+        <button class="btn-reset-prompt" id="btn-reset-prompt">↺ 恢复默认提示词</button>
+      </div>
+      <button class="save-btn" id="cfg-save-personal">保存配置</button>
+      <button class="config-back-btn" id="cfg-return-personal">返回</button>
+      <div class="save-tip" id="cfg-save-tip-personal">✅ 配置已保存！</div>
+    </div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
